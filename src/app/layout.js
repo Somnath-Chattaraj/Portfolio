@@ -2,7 +2,7 @@ import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import { profile } from "@/data/portfolio";
 
-const heroEntrance = `
+const portraitEntrance = `
   (() => {
     if (location.hash && location.hash !== "#top") return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -11,7 +11,7 @@ const heroEntrance = `
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, "1");
     } catch {}
-    document.documentElement.dataset.heroEntrance = "";
+    document.documentElement.dataset.portraitEntrance = "";
   })();
 `;
 
@@ -52,8 +52,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/allura-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <script dangerouslySetInnerHTML={{ __html: heroEntrance }} />
+        <script dangerouslySetInnerHTML={{ __html: portraitEntrance }} />
       </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
