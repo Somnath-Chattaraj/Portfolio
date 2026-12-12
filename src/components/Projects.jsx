@@ -15,14 +15,14 @@ export default function Projects() {
       <div className={styles.projects}>
         {projects.map((project) => (
           <article key={project.id} className={styles.project}>
-            <div className={`${styles.projectVisual} ${styles[project.tone]}`}>
-              <ProjectThumbnail
-                src={project.image}
-                alt={project.imageAlt}
-                width={project.imageWidth}
-                height={project.imageHeight}
-              />
-            </div>
+            <ProjectThumbnail
+              title={project.title}
+              tone={project.tone}
+              src={project.image}
+              alt={project.imageAlt}
+              width={project.imageWidth}
+              height={project.imageHeight}
+            />
 
             <div className={styles.projectContent}>
               <p className={styles.projectKind}>{project.kind}</p>

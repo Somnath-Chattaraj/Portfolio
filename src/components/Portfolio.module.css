@@ -406,6 +406,7 @@
 }
 
 .projectVisual {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 1.65;
@@ -431,6 +432,32 @@
   object-fit: contain;
   border-radius: 0.42rem;
   box-shadow: 0 0.75rem 1.8rem rgb(34 22 41 / 16%);
+}
+
+.projectTiltControl {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+.projectTiltControl:active {
+  cursor: grabbing;
+}
+
+.projectTiltControl:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projectShot {
+    transform: var(--project-tilt, none);
+    transition: transform 180ms var(--ease-out);
+  }
 }
 
 .projectContent {
@@ -763,14 +790,14 @@
     animation: portrait-arrive 440ms var(--ease-out) both;
   }
 
-  .shell :is(a, button, summary):not(:global(.skip-link)) {
+  .shell :is(a, button, summary):not(:global(.skip-link), .projectTiltControl) {
     transition:
       scale 145ms var(--ease-out),
       color 145ms var(--ease-out),
       background-color 145ms var(--ease-out);
   }
 
-  .shell :is(a, button, summary):not(:global(.skip-link)):active {
+  .shell :is(a, button, summary):not(:global(.skip-link), .projectTiltControl):active {
     scale: 0.98;
   }
 
