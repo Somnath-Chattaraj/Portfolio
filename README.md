@@ -21,7 +21,7 @@ Open http://localhost:3000. Production: `npm run build`, then `npm start`.
 - `src/components/ThemeProvider.jsx` / `ThemeToggle.jsx`: theme persistence and controller.
 - `src/components/Hero.jsx`: portrait, introduction, résumé, and profile links.
 - `src/components/VideoDemo.jsx`: native modal with opt-in YouTube playback.
-- `src/components/ProjectThumbnail.jsx`: responsive Next/Image with a small CSS hover effect.
+- `src/components/ProjectThumbnail.jsx`: responsive Next/Image with a CSS 3D tilt controlled by the pointer, touch, or keyboard.
 - `src/app/globals.css`: light/dark design tokens and accessibility primitives.
 - `src/components/Portfolio.module.css`: component layouts, responsive rules, media frames.
 - `src/app/layout.js`, `opengraph-image.js`, `icon.svg`: SEO and social identity.

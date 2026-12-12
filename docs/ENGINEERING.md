@@ -12,7 +12,7 @@ src/components/ThemeProvider.jsx  next-themes before-paint theme bootstrap
 src/components/ThemeToggle.jsx    persisted binary toggle, initial system preference
 src/components/Hero.jsx           portrait, introduction, and links
 src/components/VideoDemo.jsx      opt-in iframe in native dialog
-src/components/ProjectThumbnail.jsx optimized image with CSS hover
+src/components/ProjectThumbnail.jsx optimized image with pointer, touch, and keyboard tilt
 src/components/Projects.jsx       server-rendered project content and disclosures
 src/components/Portfolio.module.css
 src/data/portfolio.js             source-derived project records and evidence links
