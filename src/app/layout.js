@@ -13,7 +13,7 @@ export const metadata = {
   openGraph: {
     title: "Somnath Chattaraj — Software Engineer",
     description:
-      "Thoughtful interfaces. Dependable systems. Explore my experience at Google and independent engineering projects.",
+      "Android Launcher3 contributions from my Google internship and six independent engineering projects.",
     url: profile.site,
     siteName: profile.name,
     locale: "en_IN",
@@ -23,7 +23,7 @@ export const metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Somnath Chattaraj — Thoughtful interfaces. Dependable systems.",
+        alt: "Somnath Chattaraj — Software engineer in Kolkata, India",
       },
     ],
   },

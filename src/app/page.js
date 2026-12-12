@@ -12,10 +12,10 @@ export default function Home() {
         Skip to content
       </a>
       <Header />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <Projects />
         <Experience />
+        <Projects />
         <About />
       </main>
       <Footer />

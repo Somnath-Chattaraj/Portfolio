@@ -1,7 +1,10 @@
 import { ImageResponse } from "next/og";
-export const alt = "Somnath Chattaraj — Software Engineer";
+import { profile } from "@/data/portfolio";
+
+export const alt = "Somnath Chattaraj — Software engineer in Kolkata, India";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
 export default function Image() {
   return new ImageResponse(
     (
@@ -9,32 +12,24 @@ export default function Image() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#f8f8f4",
-          color: "#242b28",
-          padding: 80,
+          background: "#faf8f4",
+          color: "#241b2b",
+          padding: "76px 86px",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 26 }}>
-          SC. / SOMNATH CHATTARAJ
+        <div style={{ display: "flex", color: "#5b318b", fontSize: 38, fontWeight: 700 }}>
+          SC.
         </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            fontSize: 72,
-            letterSpacing: -3,
-            lineHeight: 1.1,
-          }}
-        >
-          <span>Thoughtful interfaces.</span>
-          <span style={{ color: "#626b64" }}>Dependable systems.</span>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 126, letterSpacing: -7, lineHeight: 0.89 }}>
+          <span>Somnath</span>
+          <span style={{ color: "#5b318b" }}>Chattaraj</span>
         </div>
-        <div style={{ display: "flex", fontSize: 24 }}>
-          Software engineer · Kolkata, India · portfolio.somnathc.xyz
+        <div style={{ display: "flex", fontSize: 29 }}>
+          {profile.role} · {profile.location}
         </div>
       </div>
     ),

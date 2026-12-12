@@ -9,6 +9,19 @@ export const profile = {
   site: "https://portfolio.somnathc.xyz",
 };
 
+export const androidContributions = [
+  {
+    title: "Dynamic curve scaling for Android Recents",
+    hash: "649e405cee999ceb3c1ce316dd15ed9bbef8706a",
+    url: "https://cs.android.com/android/_/android/platform/packages/apps/Launcher3/+/649e405cee999ceb3c1ce316dd15ed9bbef8706a",
+  },
+  {
+    title: "Task-card shrinking and stable scaling during fast flings",
+    hash: "21b8bdfe756574f4393012216e01536b972f921e",
+    url: "https://cs.android.com/android/_/android/platform/packages/apps/Launcher3/+/21b8bdfe756574f4393012216e01536b972f921e",
+  },
+];
+
 export const projects = [
   {
     id: "01",
@@ -22,7 +35,6 @@ export const projects = [
     metric: "3+2 · 5+0 · 10+0",
     qualifier: "public matchmaking time controls",
     tools: ["React", "TypeScript", "Node.js", "WebSocket", "PostgreSQL", "chess.js", "Docker"],
-    flow: ["Match", "Validate", "Persist"],
     tone: "sand",
     source: "https://github.com/Somnath-Chattaraj/Chess",
     demo: "https://chess.somnathc.xyz/",
@@ -32,7 +44,6 @@ export const projects = [
     imageHeight: 1062,
     imageAlt: "Chess Club playing interface with chessboard, clocks, and scoresheet",
     capture: "Chess Club · repository preview",
-    mediaLabel: "Chess Club / project preview",
     architecture: [
       "HTTP-only cookie sessions authenticate HTTP and WebSocket access. Matchmaking pairs time controls; private rooms use shareable invite codes. The server validates moves, clocks, and terminal results with chess.js.",
       "Accepted moves and snapshots are stored before broadcasting. Active clocks are checkpointed each second; restart recovery charges elapsed downtime. Players can review game history and export PGN.",
@@ -63,7 +74,6 @@ export const projects = [
       "TanStack Query",
       "Gemini",
     ],
-    flow: ["Embed", "Capture", "Triage"],
     tone: "blue",
     source: "https://github.com/Somnath-Chattaraj/Echo",
     demo: "https://echo.somnath.site",
@@ -88,7 +98,6 @@ export const projects = [
     capture: "Echo · supplied project image",
     imageAlt:
       "Echo landing page with Listen to every Echo of your users headline",
-    mediaLabel: "Echo / supplied capture",
     imageWidth: 2814,
     imageHeight: 1608,
   },
@@ -112,7 +121,6 @@ export const projects = [
       "MiniLM",
       "Cerebras",
     ],
-    flow: ["Probe", "Retrieve", "Patch / PR"],
     tone: "blue",
     source: "https://github.com/Somnath-Chattaraj/AI_SRE",
     demo: null,
@@ -138,7 +146,6 @@ export const projects = [
         url: "https://github.com/Somnath-Chattaraj/AI_SRE/blob/a8324450d656a239b6e31c21e8ef9e7231d45cc6/patcher-rag/src/main.ts",
       },
     ],
-    mediaLabel: "localhost:3001/dashboard",
   },
   {
     id: "04",
@@ -159,7 +166,6 @@ export const projects = [
       "Solana web3.js",
       "SMTP",
     ],
-    flow: ["Webhook", "Outbox", "Worker"],
     tone: "sand",
     source: "https://github.com/Somnath-Chattaraj/Zapier",
     demo: "https://youtu.be/30KZ1txxvWY",
@@ -185,7 +191,6 @@ export const projects = [
     capture: "AutoFlow · supplied project image",
     imageAlt:
       "AutoFlow landing page with Automate as fast as you can type headline",
-    mediaLabel: "AutoFlow / supplied capture",
     imageWidth: 2472,
     imageHeight: 1456,
   },
@@ -209,7 +214,6 @@ export const projects = [
       "Express",
       "Prisma / PostgreSQL",
     ],
-    flow: ["Extract", "Mint", "Reconcile"],
     tone: "sage",
     source: "https://github.com/Somnath-Chattaraj/EcoNFT",
     demo: "https://ecox.wedevs.xyz/login",
@@ -236,7 +240,6 @@ export const projects = [
         url: "https://github.com/Somnath-Chattaraj/EcoNFT/blob/e885287afc2c9f4d04910d3b7af4849cd4afb004/backend/src/controllers/projectVerification.controller.ts",
       },
     ],
-    mediaLabel: "ecox.wedevs.xyz/login",
   },
   {
     id: "06",
@@ -258,7 +261,6 @@ export const projects = [
       "reCAPTCHA",
       "Fuse.js",
     ],
-    flow: ["Identity", "Community", "Discussion"],
     tone: "sage",
     source: "https://github.com/Somnath-Chattaraj/Campus-Chatter",
     demo: "https://www.campusify.space",
@@ -282,7 +284,6 @@ export const projects = [
     image: "/projects/campus-chatter.png",
     capture: "Campus Chatter · locally built landing page",
     imageAlt: "Locally built Campus Chatter public landing page",
-    mediaLabel: "Campus Chatter / local build",
     imageWidth: 1440,
     imageHeight: 950,
   },

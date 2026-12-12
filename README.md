@@ -1,6 +1,6 @@
 # Somnath Chattaraj — Editorial engineering portfolio
 
-Next.js 16 / React 19 portfolio with light and dark themes, a lightweight SVG wireframe, source-derived project descriptions, real project screenshots, and an accessible video preview.
+Next.js 16 / React 19 portfolio with light and dark themes, an AI-edited portrait, source-derived project descriptions, real project screenshots, and an accessible video preview.
 
 ## Run
 
@@ -16,10 +16,10 @@ Open http://localhost:3000. Production: `npm run build`, then `npm start`.
 
 ## Maintain
 
-- `src/data/portfolio.js`: identity, resume URL, projects, links, technologies, and evidence.
+- `src/data/portfolio.js`: identity, resume URL, Android contributions, projects, technologies, and evidence.
 - `src/components/Experience.jsx` / `About.jsx`: experience, education, achievements.
 - `src/components/ThemeProvider.jsx` / `ThemeToggle.jsx`: theme persistence and controller.
-- `src/components/TopologyIllustration.jsx`: server-rendered, theme-aware SVG geometry.
+- `src/components/Hero.jsx`: portrait, introduction, résumé, and profile links.
 - `src/components/VideoDemo.jsx`: native modal with opt-in YouTube playback.
 - `src/components/ProjectThumbnail.jsx`: responsive Next/Image with a small CSS hover effect.
 - `src/app/globals.css`: light/dark design tokens and accessibility primitives.
@@ -39,4 +39,4 @@ Use the normal Next.js preset, `npm ci`, and `npm run build` on your existing pr
 
 Projects appear in this order: Chess, Echo, AI_SRE, AutoFlow, ECOx, Campus Chatter. Chess uses the preview from its source repository and documents server-owned moves/clocks, WebSocket matchmaking, PostgreSQL recovery, and the single-replica boundary.
 
-Decorative visuals require no Three.js, WebGL contexts, animation loops, or pointer/scroll observers. Body text is 17px, project summaries are 16px, and accent highlights support both themes. Reduced motion disables the optional CSS thumbnail transform.
+The portrait loads first, and the six project thumbnails load lazily. Navigation, buttons, the theme switch, project notes, and the video dialog use short CSS transitions that respect the visitor’s reduced-motion preference.

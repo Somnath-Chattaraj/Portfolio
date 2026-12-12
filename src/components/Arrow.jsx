@@ -1,3 +1,11 @@
+import styles from "./Portfolio.module.css";
+
+const paths = {
+  down: "M12 4v16m-6-6 6 6 6-6",
+  up: "M12 20V4m-6 6 6-6 6 6",
+  "up-right": "M6 18 18 6M6 6h12v12",
+};
+
 export default function Arrow({ direction = "up-right", ...props }) {
   return (
     <svg
@@ -10,13 +18,11 @@ export default function Arrow({ direction = "up-right", ...props }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
+      className={styles.arrow}
+      data-direction={direction}
       {...props}
     >
-      {direction === "down" ? (
-        <path d="M12 4v16m-6-6 6 6 6-6" />
-      ) : (
-        <path d="M6 18 18 6M6 6h12v12" />
-      )}
+      <path d={paths[direction]} />
     </svg>
   );
 }
