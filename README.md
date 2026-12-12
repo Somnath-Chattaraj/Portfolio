@@ -39,4 +39,4 @@ Use the normal Next.js preset, `npm ci`, and `npm run build` on your existing pr
 
 Projects appear in this order: Chess, Echo, AI_SRE, AutoFlow, ECOx, Campus Chatter. Chess uses the preview from its source repository and documents server-owned moves/clocks, WebSocket matchmaking, PostgreSQL recovery, and the single-replica boundary.
 
-The portrait loads first, and the six project thumbnails load lazily. Navigation, buttons, the theme switch, project notes, and the video dialog use short CSS transitions that respect the visitor’s reduced-motion preference.
+The hero opens with a calligraphy reveal and a portrait zoom with a light sweep once per browser tab. The portrait loads first, and the six project thumbnails load lazily. Motion respects the visitor’s reduced-motion preference.

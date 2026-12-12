@@ -1,6 +1,20 @@
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import { profile } from "@/data/portfolio";
+
+const heroEntrance = `
+  (() => {
+    if (location.hash && location.hash !== "#top") return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try {
+      const key = "sc-hero-entrance";
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {}
+    document.documentElement.dataset.heroEntrance = "";
+  })();
+`;
+
 export const metadata = {
   metadataBase: new URL(profile.site),
   title: {
@@ -37,6 +51,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preload" href="/fonts/allura-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <script dangerouslySetInnerHTML={{ __html: heroEntrance }} />
+      </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>

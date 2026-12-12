@@ -15,7 +15,16 @@ export default function Hero() {
         </p>
         <h1 id="hero-title">
           <span>{firstName}</span>{" "}
-          <em>{lastName.join(" ")}</em>
+          <span className={styles.heroSurname}>{lastName.join(" ")}</span>
+          <svg className={styles.heroFlourish} viewBox="0 0 260 22" fill="none" aria-hidden="true">
+            <path
+              d="M3 16C63 3 162 2 232 7c32 2 30 8 7 11-12 2-26 2-39 2"
+              pathLength="1"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </svg>
         </h1>
         <p className={styles.heroIntro}>
           I build software across product and infrastructure, from Android
