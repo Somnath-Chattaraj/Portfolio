@@ -1,23 +1,25 @@
+import Image from "next/image";
 import { profile } from "@/data/portfolio";
 import Arrow from "./Arrow";
-import TopologyIllustration from "./TopologyIllustration";
 import styles from "./Portfolio.module.css";
+
 export default function Hero() {
+  const [firstName, ...lastName] = profile.name.split(" ");
+
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.heroMain}>
-        <p className={styles.eyebrow}>
-          <span className={styles.statusDot} /> SOFTWARE ENGINEER · KOLKATA,
-          INDIA
+        <p className={styles.heroLocation}>
+          <span aria-hidden="true" />
+          {profile.role} in {profile.location}
         </p>
         <h1 id="hero-title">
-          Thoughtful interfaces.
-          <br />
-          <span>Dependable systems.</span>
+          <span>{firstName}</span>{" "}
+          <em>{lastName.join(" ")}</em>
         </h1>
         <p className={styles.heroIntro}>
-          I’m <strong className={styles.highlight}>Somnath</strong>. I build software with care — from the details of an{" "}
-          <strong className={styles.highlight}>Android interaction</strong> to the <strong className={styles.highlight}>systems</strong> working behind it.
+          I build software across product and infrastructure, from Android
+          gestures to the backend systems that keep applications running.
         </p>
         <div className={styles.actions}>
           <a href="#work" className={styles.primaryButton}>
@@ -28,45 +30,40 @@ export default function Hero() {
             download="Somnath-Chattaraj-Resume.pdf"
             className={styles.textLink}
           >
-            Download resume <Arrow />
+            Download résumé <Arrow direction="down" />
           </a>
         </div>
-        <div className={styles.socials}>
+      </div>
+
+      <figure className={styles.heroPortrait}>
+        <div className={styles.portraitFrame}>
+          <Image
+            src="/images/somnath-portrait.webp"
+            alt="Somnath Chattaraj standing on a sunlit garden path"
+            width={960}
+            height={1200}
+            sizes="(max-width: 700px) 88vw, (max-width: 1150px) 34vw, 360px"
+            preload
+          />
+        </div>
+      </figure>
+
+      <div className={styles.heroFoot}>
+        <a href="#experience" className={styles.previousRole}>
+          <span className={styles.previousRoleMark} aria-hidden="true">
+            <Image src="/brands/google-g.png" alt="" width={45} height={45} />
+          </span>
+          <span>Previously at <strong>Google</strong></span>
+          <Arrow direction="down" />
+        </a>
+        <div className={styles.socials} aria-label="Social profiles">
           <a href={profile.github} target="_blank" rel="noopener noreferrer">
             GitHub <Arrow />
           </a>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn <Arrow />
           </a>
-          <a href={`mailto:${profile.email}`}>
-            Email <Arrow />
-          </a>
         </div>
-      </div>
-      <aside className={styles.heroAside} aria-label="Engineering focus">
-        <div className={styles.asideTop}>
-          <span className={styles.eyebrow}>THE ENGINEERING APPROACH</span>
-          <span className={styles.smallIndex}>SC / 01</span>
-        </div>
-        <TopologyIllustration />
-        <p>
-          Good software feels simple.
-          <br />
-          The engineering makes it possible.
-        </p>
-        <div className={styles.asideBottom}>
-          <span>PREVIOUSLY AT</span>
-          <strong>
-            Google <Arrow />
-          </strong>
-        </div>
-      </aside>
-      <div className={styles.heroFoot}>
-        <span>Information Technology · Jadavpur University</span>
-        <span>
-          Building across product & infrastructure{" "}
-          <span aria-hidden="true">↘</span>
-        </span>
       </div>
     </section>
   );

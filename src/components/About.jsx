@@ -2,92 +2,61 @@ import { skills } from "@/data/portfolio";
 import Arrow from "./Arrow";
 import Section from "./Section";
 import styles from "./Portfolio.module.css";
+
 export default function About() {
   return (
-    <>
-      <Section
-        id="about"
-        number="03"
-        label="TOOLKIT & PERSPECTIVE"
-        title="Curiosity, backed by craft."
-        description="My work spans frontend interactions, backend architecture, and the practices that keep software dependable."
-      >
-        <div className={styles.skills}>
-          {skills.map((group, index) => (
-            <div className={styles.skillGroup} key={group.title}>
-              <span className={styles.smallIndex}>0{index + 1}</span>
-              <h3>{group.title}</h3>
-              <p>{group.items}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-      <Section
-        id="education"
-        number="04"
-        label="FOUNDATIONS"
-        title="Learning. Building. Iterating."
-      >
-        <div className={styles.foundations}>
+    <Section id="about" title="About me">
+      <div className={styles.about}>
+        <div className={styles.foundations} id="education">
           <article className={styles.education}>
-            <p className={styles.eyebrow}>EDUCATION</p>
             <h3>Jadavpur University</h3>
             <p className={styles.degree}>B.E. in Information Technology</p>
-            <p>
-              Kolkata, West Bengal
-              <br />
-              Aug 2023 — Expected Jun 2027
-            </p>
+            <p>Kolkata, West Bengal · Aug 2023–Jun 2027 (expected)</p>
             <h4>Relevant coursework</h4>
             <p>
-              Computer Science Fundamentals, Data Structures & Algorithms,
-              Distributed Systems, Operating Systems, DBMS
+              Computer science fundamentals, data structures and algorithms,
+              distributed systems, operating systems, and database management.
             </p>
           </article>
+
           <article className={styles.achievements}>
-            <p className={styles.eyebrow}>BEYOND THE CLASSROOM</p>
+            <h3>Outside the classroom</h3>
             <ul>
               <li>
-                <span>01</span>
-                <div>
-                  <h3>Codeforces Specialist</h3>
-                  <p>700+ algorithmic problems solved on LeetCode.</p>
-                  <div className={styles.inlineLinks}>
-                    <a
-                      href="https://codeforces.com/profile/somnath910"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Codeforces <Arrow />
-                    </a>
-                    <a
-                      href="https://leetcode.com/u/Somnath160/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      LeetCode <Arrow />
-                    </a>
-                  </div>
+                <h4>Codeforces Specialist</h4>
+                <p>700+ algorithmic problems solved on LeetCode.</p>
+                <div className={styles.inlineLinks}>
+                  <a href="https://codeforces.com/profile/somnath910" target="_blank" rel="noopener noreferrer">
+                    Codeforces <Arrow />
+                  </a>
+                  <a href="https://leetcode.com/u/Somnath160/" target="_blank" rel="noopener noreferrer">
+                    LeetCode <Arrow />
+                  </a>
                 </div>
               </li>
               <li>
-                <span>02</span>
-                <div>
-                  <h3>16th nationally · 143rd globally</h3>
-                  <p>IMC Trading Prosperity 4.</p>
-                </div>
+                <h4>16th nationally and 143rd globally</h4>
+                <p>IMC Trading Prosperity 4.</p>
               </li>
               <li>
-                <span>03</span>
-                <div>
-                  <h3>Top 8 of 400+ teams</h3>
-                  <p>East India Blockchain Summit Hackathon, IIT Kharagpur.</p>
-                </div>
+                <h4>Top 8 of 400+ teams</h4>
+                <p>East India Blockchain Summit Hackathon, IIT Kharagpur.</p>
               </li>
             </ul>
           </article>
         </div>
-      </Section>
-    </>
+        <div className={styles.skills}>
+          <h3>Engineering toolkit</h3>
+          <dl>
+            {skills.map((group) => (
+              <div key={group.title}>
+                <dt>{group.title}</dt>
+                <dd>{group.items}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </Section>
   );
 }

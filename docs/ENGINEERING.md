@@ -2,15 +2,15 @@
 
 ## Repository audit and component hierarchy
 
-The repository originally used Next.js 14, Tailwind, React Three Fiber models, particles, audio, and separate presentation pages. The first pass removed that presentation and obsolete assets. This pass keeps Next.js App Router, React 19, CSS modules, self-hosted Inter, and a single semantic page, then adds small interactive areas for theme control and video preview; the topology illustration and thumbnails render on the server. No animation framework was added to the portfolio.
+The repository originally used Next.js 14, Tailwind, React Three Fiber models, particles, audio, and separate presentation pages. The first pass removed that presentation and obsolete assets. This pass keeps Next.js App Router, React 19, CSS modules, self-hosted Inter, and a single semantic page, then adds small interactive areas for theme control and video preview; the hero and project thumbnails render on the server. No animation framework was added to the portfolio.
 
 ```text
 src/app/layout.js                 metadata + ThemeProvider
-src/app/page.js                   Header → Hero → Projects → Experience → About → Footer
+src/app/page.js                   Header → Hero → Experience → Projects → About → Footer
 src/app/globals.css               light/dark tokens, reset, focus, reduced motion
 src/components/ThemeProvider.jsx  next-themes before-paint theme bootstrap
 src/components/ThemeToggle.jsx    persisted binary toggle, initial system preference
-src/components/TopologyIllustration.jsx server-rendered SVG surface
+src/components/Hero.jsx           portrait, introduction, and links
 src/components/VideoDemo.jsx      opt-in iframe in native dialog
 src/components/ProjectThumbnail.jsx optimized image with CSS hover
 src/components/Projects.jsx       server-rendered project content and disclosures
@@ -22,7 +22,7 @@ public/projects/ai_sre.png        real local dashboard capture
 public/projects/autoflow.png      user-supplied thumbnail
 public/projects/echo.png          user-supplied thumbnail
 public/projects/campus-chatter.png real local landing capture
-public/fonts/                    Inter variable + license
+public/fonts/                    Inter, Bricolage Grotesque, Instrument Serif, and licenses
 scripts/check-project-assets.mjs  image signature / dimensions / hashes
 docs/source-revisions.json        pinned source commits
 ```
@@ -41,17 +41,13 @@ The profile-linked Campus Chatter and Echo domains did not resolve during the CL
 
 ## Theme design
 
-`next-themes` applies a class to `<html>` before hydration. `defaultTheme="system"` follows the OS until an explicit choice is persisted as `sc-theme`; the toggle then switches light/dark. The root suppresses the expected theme-class hydration mismatch. Icons are controlled by the root class, avoiding a mounted-only placeholder. With JavaScript disabled, the CSS light palette remains usable. Theme colors come from CSS variables, including panel, text, border, highlight, and SVG colors. Transitions are 180ms and are disabled by reduced-motion preference.
+`next-themes` applies a class to `<html>` before hydration. `defaultTheme="system"` follows the OS until an explicit choice is persisted as `sc-theme`; the toggle then switches light/dark. The root suppresses the expected theme-class hydration mismatch. Icons are controlled by the root class, avoiding a mounted-only placeholder. With JavaScript disabled, the CSS light palette remains usable. Theme colors come from CSS variables. The portrait entrance and hover transitions respect reduced-motion preference.
 
 ## Decorative rendering and performance
 
-The hero surface is an inline, server-rendered SVG using the theme mesh color. Thumbnails use Next/Image with intrinsic dimensions, responsive sizes, and native lazy loading. A CSS scale runs only on fine-pointer hover when reduced motion is not requested. Three.js has been removed from the dependency tree. There are no decorative canvases, GPU texture uploads, frame schedulers, pointer/scroll listeners, or observers.
+The hero portrait and six project screenshots use Next/Image with intrinsic dimensions and responsive sizes. Next.js preloads the portrait and lazy-loads the screenshots. The portrait has a short CSS entrance with no scroll or pointer listeners. Project architecture notes use native disclosures.
 
-Compared with the same six-project production build before the rendering change, emitted JavaScript chunks fell from 1,338,998 to 593,793 bytes (55.7%), or 369,851 to 183,523 bytes when individually gzipped (50.4%). These are build-artifact totals, including lazy chunks, rather than initial network transfer or a measured frame-rate improvement.
-
-Body text is 17px, project summaries 16px, and supporting text was raised by 2px. Theme-aware backgrounds highlight the introduction and technology tags; project headings and metrics use the accent color. Action groups wrap on narrow screens.
-
-## What remains the same
+## Profile details and navigation
 
 Resume, experience, education, and achievements use the previous resume integration. The supplied PDF is bundled at `public/resume.pdf`; the CTA requests a direct download. Contact links use `somnathchattaraj5@gmail.com`. Legacy page routes still redirect to sections.
 

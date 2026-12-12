@@ -1,6 +1,6 @@
 # Project captures and refresh workflow
 
-The portfolio already includes all six thumbnail assets. They are genuine screenshots, not generated mockups. Browser chrome is drawn by the portfolio component around the unmodified screen image.
+The six project thumbnails use genuine screenshots. Each image is displayed in a color-tinted frame.
 
 | Asset | Source | Capture state |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ The portfolio already includes all six thumbnail assets. They are genuine screen
 | `public/projects/autoflow.png` | User-supplied PNG | Original image, 2472 × 1456 |
 | `public/projects/campus-chatter.png` | Locally built Campus Chatter `/homepage` | 1440 × 950, public landing page |
 
-The original five captures date to 29 October 2026. The Chess repository preview was added on 1 November 2026. See `source-revisions.json` for inspected repository commits. The AI_SRE dashboard's own default “Connected”/“AI Active” labels are upstream UI text and are not verified service health; the portfolio caption explicitly identifies the capture as disconnected. No synthetic traces or performance charts were added.
+The original five captures date to 29 October 2026. The Chess repository preview was added on 1 November 2026. See `source-revisions.json` for inspected repository commits. The AI_SRE dashboard's own default “Connected”/“AI Active” labels are upstream UI text and are not verified service health; the project’s technical notes identify the capture as disconnected. No synthetic traces or performance charts were added.
 
 ## Build and capture AI_SRE yourself
 
@@ -75,8 +75,14 @@ Open http://127.0.0.1:4173/homepage and capture a 1440 × 950 screenshot as `pub
 
 ## Hover effect
 
-Thumbnails use server-rendered Next/Image and a small CSS scale on fine-pointer hover. Touch and reduced-motion preferences retain the static image. No WebGL context or duplicate texture is allocated. The video dialog remains a separate button under AutoFlow’s image.
+The portrait uses server-rendered Next/Image and a small CSS scale on pointer hover. Reduced-motion preferences retain the static image. The AutoFlow video opens from the project’s walkthrough button.
 
 ## Google logo
 
 `public/brands/google-g.png` is the unmodified full-color G downloaded from Google’s official [Partner Marketing Hub](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/). It replaces the text placeholder beside the Google internship. The mark remains full-color on a white tile in both themes.
+
+## Hero portrait
+
+The [GitHub profile photo](https://github.com/Somnath-Chattaraj) served as the reference for `public/images/somnath-portrait.webp`. The built-in imagegen tool produced the edit.
+
+> Edit this existing real personal photo for a software engineer’s portfolio. Preserve the exact person, facial features, expression, glasses, haircut, clothing, body proportions, and original candid standing pose. Preserve the recognizable same outdoor garden path and the real tree canopy. Reframe as a vertical 4:5 editorial environmental portrait with the person near the center, from above the canopy to roughly the knees, using the original perspective. Apply a restrained analog editorial grade: subtly cool plum tones in the shadows, muted deep greens and burgundy leaves, warm natural sunlight and warm stone, true-to-life skin, softly balanced highlights, fine photographic grain. The person should remain visibly the same and crisply exposed. Refine the lighting and composition only; preserve real photo detail where possible, no studio fabrication, no text, no borders, no watermark.
