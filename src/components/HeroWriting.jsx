@@ -40,6 +40,8 @@ const lastNameStroke = [
   { path: "M523 20l1-4", width: 16, start: 957, duration: 20 },
 ];
 
+export const surnameInkStart = lastNameStroke[0].start;
+
 function InkMask({ id, width, height, strokes, finish }) {
   return (
     <mask id={id} maskContentUnits="objectBoundingBox" x="-.1" y="-.2" width="1.2" height="1.5">
