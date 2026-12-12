@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { profile } from "@/data/portfolio";
 import Arrow from "./Arrow";
+import HeroWriting from "./HeroWriting";
 import styles from "./Portfolio.module.css";
 
 export default function Hero() {
@@ -17,6 +18,7 @@ export default function Hero() {
           <span>{firstName}</span>{" "}
           <em>{lastName.join(" ")}</em>
         </h1>
+        <HeroWriting />
         <p className={styles.heroIntro}>
           I build software across product and infrastructure, from Android
           gestures to the backend systems that keep applications running.

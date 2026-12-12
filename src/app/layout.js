@@ -52,6 +52,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-latin.woff2" crossOrigin="anonymous" />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-italic-latin.woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: portraitEntrance }} />
       </head>
       <body>

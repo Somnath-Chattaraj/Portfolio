@@ -127,6 +127,10 @@
   line-height: 0.88;
 }
 
+.writingMasks {
+  position: absolute;
+}
+
 .heroIntro {
   max-width: 37ch;
   margin-top: clamp(1.55rem, 3vw, 2.55rem);
@@ -800,12 +804,27 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 > :is(span, em) {
     width: fit-content;
-    animation: write-name 720ms linear backwards;
+    animation: write-name 1s step-end;
+  }
+
+  .hero h1 > span {
+    --name-ink: url("#hero-first-ink");
+    animation-duration: 540ms;
   }
 
   .hero h1 > em {
-    animation-duration: 790ms;
-    animation-delay: 640ms;
+    --name-ink: url("#hero-last-ink");
+  }
+
+  .penStroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-ink var(--ink-duration) linear var(--ink-start) forwards;
+  }
+
+  .inkFinish {
+    opacity: 0;
+    animation: finish-ink 23ms ease-out var(--ink-start) forwards;
   }
 
   :global(html[data-portrait-entrance]) .portraitFrame img {
@@ -904,8 +923,16 @@
 }
 
 @keyframes write-name {
-  from { clip-path: polygon(-24% -45%, -4% -45%, -20% 145%, -24% 145%); }
-  to { clip-path: polygon(-24% -45%, 124% -45%, 108% 145%, -24% 145%); }
+  from { mask-image: var(--name-ink); }
+  to { mask-image: none; }
+}
+
+@keyframes draw-ink {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes finish-ink {
+  to { opacity: 1; }
 }
 
 @keyframes enlarge-portrait {
